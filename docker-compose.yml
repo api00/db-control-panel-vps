@@ -1,0 +1,12 @@
+services:
+  db-control-panel:
+    build: .
+    container_name: db-control-panel
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4010:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
